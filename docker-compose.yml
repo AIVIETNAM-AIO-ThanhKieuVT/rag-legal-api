@@ -1,0 +1,17 @@
+services:
+  rag-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data          # mount pre-built index + documents
+      - huggingface_cache:/root/.cache/huggingface
+    environment:
+      - LLM_MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
+      - EMBEDDER_MODEL_NAME=bkai-foundation-models/vietnamese-bi-encoder
+      - FAISS_INDEX_PATH=data/faiss_index
+      - DOCUMENTS_PATH=data/documents.jsonl
+    restart: unless-stopped
+
+volumes:
+  huggingface_cache:
